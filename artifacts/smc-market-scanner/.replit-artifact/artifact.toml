@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "TradeVastha"
+description = "TradeVastha is a colourful market signal terminal for Indian stocks, live Bitcoin, and gold proxy scanning across multiple timeframes with entries, targets, and stop losses."
+version = "1.0.0"
+id = "artifacts/smc-market-scanner"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22255
+
+[services.development]
+run = "pnpm --filter @workspace/smc-market-scanner run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/smc-market-scanner", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/smc-market-scanner/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22255"
+BASE_PATH = "/"
